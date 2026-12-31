@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: meovv-campus-api
+    runtime: node
+    plan: free
+    branch: hw-7
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
